@@ -51,7 +51,7 @@ class _StaffReportScreenState extends State<StaffReportScreen> {
   bool _exporting = false;
   String _barangay = '';
   final _barangayOptions = <String>{
-    for (var i = 1; i <= 12; i++) 'Poblacion $i',
+    for (var i = 1; i <= 12; i++) 'Barangay $i',
     'Antonio Luna', 'Bay-ang', 'Bayabas', 'Caasinan', 'Cabinet', 'Calamba',
     'Calibunan', 'Comagascas', 'Concepcion', 'Del Pilar', 'Katugasan',
     'Kauswagan', 'La Union', 'Mabini', 'Mahaba', 'Puting Bato', 'Sanghan',
