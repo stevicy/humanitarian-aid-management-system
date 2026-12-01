@@ -6,6 +6,7 @@ import '../staff/staff_dashboard.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../widgets/auth_success_dialog.dart';
 
 import 'dart:async';
 
@@ -21,8 +22,9 @@ import '../public/public_site_header.dart';
 
 class LoginScreen extends StatefulWidget {
   final String? invitationToken;
+  final bool showLogoutSuccess;
 
-  const LoginScreen({super.key, this.invitationToken});
+  const LoginScreen({super.key, this.invitationToken, this.showLogoutSuccess = false});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -36,6 +38,17 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
     _showInvitationForm = widget.invitationToken?.isNotEmpty ?? false;
+    if (widget.showLogoutSuccess) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        showAuthSuccessDialog(
+          context,
+          title: 'Logout Successful',
+          message: 'You have successfully logged out of AidTrack.',
+          buttonText: 'Back to Sign In',
+        );
+      });
+    }
   }
 
   Widget _buildRightPanel({bool isMobile = false}) {
@@ -181,7 +194,14 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _challengeId;
   DateTime? _challengeExpiresAt;
 
-  void _openDashboard(Map<String, dynamic> user) {
+  Future<void> _openDashboard(Map<String, dynamic> user) async {
+    if (!mounted) return;
+    await showAuthSuccessDialog(
+      context,
+      title: 'Login Successful',
+      message: 'Welcome to AidTrack. Your account is now signed in.',
+      buttonText: 'Continue to Dashboard',
+    );
     if (!mounted) return;
     final Widget dashboard = user['role'] == 'Admin'
         ? const AdminDashboard()
