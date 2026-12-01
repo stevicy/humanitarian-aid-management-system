@@ -807,7 +807,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                         // Return to Login Screen and clear navigation history.
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
+                            builder: (context) => const LoginScreen(showLogoutSuccess: true),
                           ),
                           (route) => false,
                         );
