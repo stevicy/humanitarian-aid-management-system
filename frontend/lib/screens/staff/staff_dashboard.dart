@@ -674,7 +674,7 @@ class _StaffDashboardState extends State<StaffDashboard> {
                         }
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
+                            builder: (context) => const LoginScreen(showLogoutSuccess: true),
                           ),
                           (route) => false,
                         );
